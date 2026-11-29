@@ -135,3 +135,15 @@ for epoch in range(num_epochs):
 
         loss.backward()
         optimizer.step()
+
+        running_loss += loss.item()
+
+        _, predicted = torch.max(outputs, 1)
+        total += labels.size(0)
+        correct += (predicted == labels).sum().item()
+
+        train_bar.set_postfix(loss=loss.item(), acc=correct / total)
+
+    train_loss = running_loss / len(train_loader)
+    train_acc = correct / total
+
