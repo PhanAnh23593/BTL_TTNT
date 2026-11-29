@@ -160,3 +160,13 @@ for epoch in range(num_epochs):
 
             outputs = model(images)
             loss = criterion(outputs, labels)
+
+            val_loss += loss.item()
+
+            _, predicted = torch.max(outputs, 1)
+            val_total += labels.size(0)
+            val_correct += (predicted == labels).sum().item()
+
+    val_loss = val_loss / len(valid_loader)
+    val_acc = val_correct / val_total
+
