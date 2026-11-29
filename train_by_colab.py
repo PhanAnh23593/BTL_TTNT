@@ -192,3 +192,20 @@ LR:        {scheduler.get_last_lr()[0]:.6f}
     val_losses_list.append(val_loss)
     train_acc_list.append(train_acc)
     val_acc_list.append(val_acc)
+
+metrics = {
+    "train_losses": train_losses_list,
+    "val_losses": val_losses_list,
+    "train_acc": train_acc_list,
+    "val_acc": val_acc_list,
+    "best_acc": best_acc
+}
+
+np.savez(
+    os.path.join("/content/drive/MyDrive/BTL_AI/metrics", "metrics.npz"),
+    train_losses=np.array(train_losses_list),
+    val_losses=np.array(val_losses_list),
+    train_acc=np.array(train_acc_list),
+    val_acc=np.array(val_acc_list)
+)
+
