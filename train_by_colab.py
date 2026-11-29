@@ -109,3 +109,17 @@ val_losses_list = []
 train_acc_list = []
 val_acc_list = []
 
+# Train
+num_epochs = 20
+best_acc = 0.0
+
+for epoch in range(num_epochs):
+    print(f"\n Epoch {epoch+1}/{num_epochs}")
+
+    # Train
+    model.train()
+    running_loss = 0
+    correct = 0
+    total = 0
+
+    train_bar = tqdm(train_loader, desc="Training")
