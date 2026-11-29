@@ -147,3 +147,16 @@ for epoch in range(num_epochs):
     train_loss = running_loss / len(train_loader)
     train_acc = correct / total
 
+    # Valid
+    model.eval()
+    val_loss = 0
+    val_correct = 0
+    val_total = 0
+
+    with torch.no_grad():
+        for images, labels in valid_loader:
+            images = images.to(device, non_blocking=True)
+            labels = labels.to(device, non_blocking=True)
+
+            outputs = model(images)
+            loss = criterion(outputs, labels)
