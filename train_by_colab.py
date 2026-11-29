@@ -209,3 +209,33 @@ np.savez(
     val_acc=np.array(val_acc_list)
 )
 
+# confusion matrix
+
+model.eval()
+
+all_preds = []
+all_labels = []
+
+with torch.no_grad():
+    for images, labels in valid_loader:
+        images = images.to(device)
+        labels = labels.to(device)
+
+        outputs = model(images)
+        _, preds = torch.max(outputs, 1)
+
+        all_preds.extend(preds.cpu().numpy())
+        all_labels.extend(labels.cpu().numpy())
+
+cm = confusion_matrix(all_labels, all_preds)
+
+# Save
+np.savez(
+    os.path.join(
+        "/content/drive/MyDrive/BTL_AI/metrics",
+        "confusion_matrix_data.npz"
+    ),
+    y_true=np.array(all_labels),
+    y_pred=np.array(all_preds),
+    class_names=np.array(train_dataset.classes)
+)
