@@ -178,3 +178,17 @@ for epoch in range(num_epochs):
 
     scheduler.step()
 
+    print(f"""
+Epoch [{epoch+1}/{num_epochs}]
+Train Loss: {train_loss:.4f} | Train Acc: {train_acc:.4f}
+Val Loss:   {val_loss:.4f} | Val Acc:   {val_acc:.4f}
+Best Acc:   {best_acc:.4f}
+LR:        {scheduler.get_last_lr()[0]:.6f}
+""")
+
+
+    # Lưu trữ Metrics
+    train_losses_list.append(train_loss)
+    val_losses_list.append(val_loss)
+    train_acc_list.append(train_acc)
+    val_acc_list.append(val_acc)
