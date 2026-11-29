@@ -170,3 +170,11 @@ for epoch in range(num_epochs):
     val_loss = val_loss / len(valid_loader)
     val_acc = val_correct / val_total
 
+    # Save model
+    if val_acc > best_acc:
+        best_acc = val_acc
+        torch.save(model.state_dict(), "/content/drive/MyDrive/BTL_AI/best_model.pth")
+        print("Best Acc:", best_acc)
+
+    scheduler.step()
+
