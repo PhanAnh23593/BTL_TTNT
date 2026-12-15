@@ -14,3 +14,14 @@ df = pd.DataFrame({
     "train_acc": data["train_acc"],
     "val_acc": data["val_acc"],
 })
+
+# Plot metrics
+df[["train_loss", "val_loss", "train_acc", "val_acc"]].plot()
+
+plt.xlabel("Epoch")
+plt.ylabel("Value")
+plt.title("Training Metrics")
+plt.grid(True)
+plt.show()
+
+print(df.head())
