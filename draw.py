@@ -40,3 +40,13 @@ class_names = metrics_data["class_names"]
 
 cm = confusion_matrix(y_true, y_pred)
 print(cm)
+
+plt.figure(figsize=(7,6))
+plt.imshow(cm, cmap="Blues")
+
+plt.title("Confusion Matrix")
+plt.colorbar()
+
+# tick labels (tên class)
+plt.xticks(np.arange(len(class_names)), class_names, rotation=45)
+plt.yticks(np.arange(len(class_names)), class_names)
