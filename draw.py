@@ -25,3 +25,18 @@ plt.grid(True)
 plt.show()
 
 print(df.head())
+
+
+# ====== CONFUSION MATRIX ======
+# # giả sử file lưu key là "cm"
+# print(metrics_data.files)
+# print(metrics_data["y_true"])
+# print(metrics_data["y_pred"])
+# print(metrics_data["class_names"])
+
+y_true = metrics_data["y_true"]
+y_pred = metrics_data["y_pred"]
+class_names = metrics_data["class_names"]
+
+cm = confusion_matrix(y_true, y_pred)
+print(cm)
