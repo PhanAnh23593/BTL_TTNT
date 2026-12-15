@@ -50,3 +50,33 @@ plt.colorbar()
 # tick labels (tên class)
 plt.xticks(np.arange(len(class_names)), class_names, rotation=45)
 plt.yticks(np.arange(len(class_names)), class_names)
+
+threshold = cm.max() / 2
+
+for i in range(cm.shape[0]):
+    for j in range(cm.shape[1]):
+        color = "white" if cm[i, j] > threshold else "black"
+        plt.text(j, i, cm[i, j],
+                 ha="center", va="center",
+                 color=color, fontsize=12)
+
+plt.xlabel("Predicted label")
+plt.ylabel("True label")
+plt.tight_layout()
+plt.show()
+
+# plt.figure(figsize=(6, 5))
+# plt.imshow(cm, cmap="Blues")
+# plt.title("Confusion Matrix")
+# plt.colorbar()
+#
+# # hiển thị số trong từng ô
+# for i in range(cm.shape[0]):
+#     for j in range(cm.shape[1]):
+#         plt.text(j, i, cm[i, j],
+#                  ha="center", va="center",
+#                  color="black")
+#
+# plt.xlabel("Predicted label")
+# plt.ylabel("True label")
+# plt.show()
