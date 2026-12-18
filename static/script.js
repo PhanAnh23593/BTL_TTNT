@@ -124,3 +124,13 @@ function renderResult(data) {
     `;
     probList.appendChild(item);
   });
+// Animate bars
+  requestAnimationFrame(() => {
+    document.querySelectorAll('.prob-bar-fill').forEach(bar => {
+      bar.style.width = bar.dataset.val + '%';
+    });
+  });
+
+  resultPlaceholder.style.display = 'none';
+  resultContent.style.display     = 'block';
+}
