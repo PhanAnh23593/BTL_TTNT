@@ -106,3 +106,21 @@ function renderResult(data) {
   if (conf >= 70) confidenceBadge.style.background = 'linear-gradient(135deg,#4ade80,#22d3ee)';
   else if (conf >= 40) confidenceBadge.style.background = 'linear-gradient(135deg,#facc15,#fb923c)';
   else confidenceBadge.style.background = 'linear-gradient(135deg,#f87171,#fb923c)';
+  // Probability bars – sorted descending
+  const sorted = Object.entries(data.all_probs).sort((a, b) => b[1] - a[1]);
+
+  probList.innerHTML = '';
+  sorted.forEach(([name, prob], idx) => {
+    const isTop = idx === 0;
+    const item = document.createElement('div');
+    item.className = 'prob-item';
+    item.style.animationDelay = (idx * 0.06) + 's';
+    item.innerHTML = `
+      <span class="prob-name">${CLASS_ICONS[name] || '🌿'} ${name}</span>
+      <div class="prob-bar-track">
+        <div class="prob-bar-fill ${isTop ? '' : 'muted-bar'}" data-val="${prob}"></div>
+      </div>
+      <span class="prob-val">${prob}%</span>
+    `;
+    probList.appendChild(item);
+  });
