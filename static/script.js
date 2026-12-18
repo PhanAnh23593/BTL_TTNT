@@ -63,3 +63,34 @@ function handleFile(file) {
 }
 
 // ── Predict ─────────────────────────────────────────────────────────────────
+predictBtn.addEventListener('click', async () => {
+  if (!selectedFile) return;
+
+  // Loading state
+  predictBtn.disabled = true;
+  btnText.textContent = 'Đang phân tích...';
+  spinner.style.display = 'inline-block';
+
+  const formData = new FormData();
+  formData.append('file', selectedFile);
+
+  try {
+    const res  = await fetch('/predict', { method: 'POST', body: formData });
+    const data = await res.json();
+
+    if (data.error) {
+      alert('Lỗi: ' + data.error);
+      return;
+    }
+
+    renderResult(data);
+  } catch (err) {
+    alert('Lỗi kết nối tới server: ' + err.message);
+  } finally {
+    predictBtn.disabled = false;
+    btnText.textContent = 'Phân tích lại';
+    spinner.style.display = 'none';
+  }
+});
+
+// ── Render Result ───────────────────────────────────────────────────────────
