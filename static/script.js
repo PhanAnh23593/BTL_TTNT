@@ -94,3 +94,15 @@ predictBtn.addEventListener('click', async () => {
 });
 
 // ── Render Result ───────────────────────────────────────────────────────────
+function renderResult(data) {
+  const cls  = data.class;
+  const conf = data.confidence;
+
+  resultClass.textContent      = cls;
+  confidenceBadge.textContent  = conf + '%';
+  resultIcon.textContent       = CLASS_ICONS[cls] || '🌿';
+
+  // Determine confidence color
+  if (conf >= 70) confidenceBadge.style.background = 'linear-gradient(135deg,#4ade80,#22d3ee)';
+  else if (conf >= 40) confidenceBadge.style.background = 'linear-gradient(135deg,#facc15,#fb923c)';
+  else confidenceBadge.style.background = 'linear-gradient(135deg,#f87171,#fb923c)';
