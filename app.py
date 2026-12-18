@@ -28,7 +28,7 @@ class LeafCNN(nn.Module):
             nn.ReLU(),
             nn.MaxPool2d(2),
         )
-        elf.classifier = nn.Sequential(
+        self.classifier = nn.Sequential(
             nn.Flatten(),
             nn.Linear(256 * 14 * 14, 512),
             nn.ReLU(),
@@ -80,7 +80,7 @@ def allowed_file(filename: str) -> bool:
 @app.get("/")
 async def index(request: Request):
     return templates.TemplateResponse(
-        "index.html", {"request": request, "classes": CLASS_NAMES}
+        request=request, name="index.html", context={"classes": CLASS_NAMES}
     )
 
 @app.post("/predict")
